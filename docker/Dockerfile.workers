@@ -1,0 +1,23 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install pnpm
+RUN npm install -g pnpm
+
+# Copy monorepo files
+COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
+COPY packages ./packages
+COPY apps/workers ./apps/workers
+
+# Install dependencies
+RUN pnpm install --frozen-lockfile
+
+# Build workers
+RUN pnpm --filter @flowforge/workers build
+
+# Expose port for health checks
+EXPOSE 9000
+
+# Start workers
+CMD ["pnpm", "--filter", "@flowforge/workers", "start"]

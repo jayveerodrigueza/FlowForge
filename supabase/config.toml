@@ -1,0 +1,31 @@
+# Supabase Configuration
+
+[project]
+project_id = "flowforge-dev"
+name = "FlowForge Local"
+database.major_version = "15"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "graphql_public"]
+max_rows = 1000
+
+[db]
+port = 5432
+major_version = 15
+extension_schemas = ["extensions"]
+
+[realtime]
+enabled = true
+max_message_size = 2097152
+rat_limit_ms = 1000
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/callback"]
+jwt_secret = "your-super-secret-jwt-token-with-at-least-32-characters-long"
+enable_signup = true
+enable_email_signup = true
+minimum_password_length = 6
